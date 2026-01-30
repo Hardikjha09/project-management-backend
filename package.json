@@ -1,0 +1,24 @@
+{
+  "name": "project-management-backend",
+  "version": "1.0.0",
+  "description": "Backend API for a project managemment platform with authentication, RBAC, and task management",
+  "main": "src/server.js",
+  "type": "module",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "node src/server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "backend",
+    "api"
+  ],
+  "author": "Hardik Jha",
+  "license": "MIT",
+  "devDependencies": {
+    "prettier": "3.8.1"
+  }
+}
