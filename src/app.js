@@ -6,7 +6,7 @@ const app = express();
 // Basic Configurations
 app.use(express.json({ limit: "16kb" }));
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static("public")); 
+app.use(express.static("public"));
 
 // CORS configuration
 app.use(
@@ -17,6 +17,10 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
+
+// import the routes
+import healthCheckRouter from "./routes/healthcheck.routes.js";
+app.use("/api/v1/healthCheck", healthCheckRouter);
 
 app.get("/", (req, res) => {
   res.send("Hello visitors!");
