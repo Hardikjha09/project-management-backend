@@ -23,7 +23,7 @@ const sendEmail = async (options) => {
     from: "mail.taskmanager@example.com",
     to: options.email,
     subject: options.subject,
-    text: emailTextual, 
+    text: emailTextual,
     html: emailHtml,
   };
   try {
