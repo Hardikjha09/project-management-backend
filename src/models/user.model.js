@@ -64,10 +64,9 @@ const userSchema = new Schema(
 );
 
 // hook
-userSchema.pre("save", async function () { // removed next from parameter
-  if (!this.isModified("password")) return ; // removed next from return 
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return ;
   this.password = await bcrypt.hash(this.password, 10);
-  // next();
 });
 
 //methods
