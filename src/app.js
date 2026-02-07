@@ -31,8 +31,4 @@ app.get("/", (req, res) => {
   res.send("Hello visitors!");
 });
 
-app.get("/instagram", (req, res) => {
-  res.send("Welcome to Instagram");
-});
-
 export default app;

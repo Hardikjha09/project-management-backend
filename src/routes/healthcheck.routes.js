@@ -3,5 +3,5 @@ import { healthCheck } from "../controller/healthcheck.controllers.js";
 
 const router = Router();
 
-router.route("/").get(healthCheck)
+router.route("/").get(healthCheck);
 export default router;

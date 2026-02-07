@@ -45,7 +45,7 @@ const userSchema = new Schema(
     refreshToken: {
       type: String,
     },
-    forgetPasswordToken: {
+    forgotPasswordToken: {
       type: String,
     },
     forgotPasswordExpiry: {
@@ -65,7 +65,7 @@ const userSchema = new Schema(
 
 // hook
 userSchema.pre("save", async function () {
-  if (!this.isModified("password")) return ;
+  if (!this.isModified("password")) return;
   this.password = await bcrypt.hash(this.password, 10);
 });
 
@@ -77,7 +77,7 @@ userSchema.methods.isPasswordCorrect = async function (password) {
 userSchema.methods.generateAccessToken = function () {
   return jwt.sign(
     {
-      _id: this._id, 
+      _id: this._id,
       email: this.email,
       username: this.username,
     },
@@ -103,6 +103,6 @@ userSchema.methods.generateTemporaryToken = function () {
     .update(unHashedToken)
     .digest("hex");
   const tokenExpiry = Date.now() + 20 * 60 * 1000;
-  return {unHashedToken, HashedToken, tokenExpiry}
+  return { unHashedToken, HashedToken, tokenExpiry };
 };
 export const User = mongoose.model("User", userSchema);
