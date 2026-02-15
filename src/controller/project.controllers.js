@@ -8,7 +8,11 @@ import { ApiResponse } from "../utils/api-response.js";
 import { ApiError } from "../utils/api-error.js";
 import { asyncHandler } from "../utils/async-handler.js";
 import mongoose from "mongoose";
-import { TaskStatusEnum, UserRolesEnum } from "../utils/constants.js";
+import {
+  AvailableUserRoles,
+  TaskStatusEnum,
+  UserRolesEnum,
+} from "../utils/constants.js";
 
 const getProject = asyncHandler(async (req, res) => {
   const projects = await ProjectMember.aggregate([
@@ -227,7 +231,35 @@ const getProjectMembers = asyncHandler(async (req, res) => {
 });
 
 const updateMemberRole = asyncHandler(async (req, res) => {
-  // test
+  const { projectId, userId } = req.params;
+  const { newRole } = req.body;
+
+  if (!AvailableUserRoles.includes(newRole)) {
+    throw new ApiError(400, "Invalid Role");
+  }
+
+  const projectMember = await ProjectMember.findOneAndUpdate(
+    {
+      project: new mongoose.Types.ObjectId(projectId),
+      user: new mongoose.Types.ObjectId(userId),
+    },
+    { role: newRole },
+    { new: true },
+  );
+
+  if (!projectMember) {
+    throw new ApiError(400, "Project member not found");
+  }
+
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(
+        200,
+        projectMember,
+        "Project member role updated successfully",
+      ),
+    );
 });
 
 const deleteMember = asyncHandler(async (req, res) => {
