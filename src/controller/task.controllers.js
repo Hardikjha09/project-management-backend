@@ -7,6 +7,7 @@ import { ApiError } from "../utils/api-error.js";
 import { asyncHandler } from "../utils/async-handler.js";
 import mongoose from "mongoose";
 import {
+  AvailableTaskStatuses,
   AvailableUserRoles,
   TaskStatusEnum,
   UserRolesEnum,
@@ -147,7 +148,31 @@ const getTaskById = asyncHandler(async (req, res) => {
 });
 
 const updateTask = asyncHandler(async (req, res) => {
-  // Test
+  const { projectId, taskId } = req.params;
+  const { title, description, status, assignedTo } = req.body;
+
+  const updatedTask = await Task.findOneAndUpdate(
+    {
+      _id: taskId,
+      project: projectId,
+    },
+    {
+      title,
+      description,
+      status,
+      assignedTo: assignedTo || undefined,
+    },
+    {
+      new: true,
+    },
+  );
+  if (!updatedTask) {
+    throw new ApiError(404, "Task not found in this project");
+  }
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, updatedTask, "Task updated successfully"));
 });
 
 const deleteTask = asyncHandler(async (req, res) => {
