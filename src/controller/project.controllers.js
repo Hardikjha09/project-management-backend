@@ -104,10 +104,10 @@ const createProject = asyncHandler(async (req, res) => {
 
 const updateProject = asyncHandler(async (req, res) => {
   const { name, description } = req.body;
-  const { projectID } = req.params;
+  const { projectId } = req.params;
 
   const project = await Project.findByIdAndUpdate(
-    projectID,
+    projectId,
     {
       name,
       description,
@@ -124,20 +124,20 @@ const updateProject = asyncHandler(async (req, res) => {
 });
 
 const deleteProject = asyncHandler(async (req, res) => {
-  const { projectID } = req.params;
+  const { projectId } = req.params;
 
-  const project = await Project.findByIdAndDelete(projectID);
+  const project = await Project.findByIdAndDelete(projectId);
   if (!project) throw new ApiError(404, "Project not found");
 
-  await ProjectMember.deleteMany({ project: projectID });
-  await ProjectNote.deleteMany({ project: projectID });
+  await ProjectMember.deleteMany({ project: projectId });
+  await ProjectNote.deleteMany({ project: projectId });
 
-  const tasks = await Task.find({ project: projectID }).select("_id");
+  const tasks = await Task.find({ project: projectId }).select("_id");
   const taskIds = tasks.map((task) => task._id);
 
   await SubTask.deleteMany({ task: { $in: taskIds } });
 
-  await Task.deleteMany({ project: projectID });
+  await Task.deleteMany({ project: projectId });
 
   return res
     .status(200)
@@ -176,7 +176,7 @@ const addMembersToProject = asyncHandler(async (req, res) => {
 
 const getProjectMembers = asyncHandler(async (req, res) => {
   const { projectId } = req.params;
-  const project = await Project.findById(req.params);
+  const project = await Project.findById(projectId);
 
   if (!project) {
     throw new ApiError(404, "Project not found");
