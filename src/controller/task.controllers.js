@@ -225,7 +225,47 @@ const createSubTask = asyncHandler(async (req, res) => {
 });
 
 const updateSubTask = asyncHandler(async (req, res) => {
-  // Test
+  const { subTaskId, projectId } = req.params;
+  const { title, isCompleted } = req.body;
+
+  const subTask = await SubTask.findById(subTaskId);
+
+  if (!subTask) {
+    throw new ApiError(404, "SubTask not found");
+  }
+
+  const task = await Task.findOne({
+    _id: subTask.task,
+    project: projectId,
+  });
+
+  if (!task) {
+    throw new ApiError(404, "Subtask does not belong to this project");
+  }
+
+  const role = req.user.projectRole;
+
+  if (role === UserRolesEnum.MEMBER) {
+    if (title !== undefined) {
+      throw new ApiError(
+        403,
+        "Member can only update subtask completion status",
+      );
+    }
+
+    if (isCompleted !== undefined) {
+      subTask.isCompleted = isCompleted;
+    }
+  } else {
+    if (title !== undefined) subTask.title = title;
+    if (isCompleted !== undefined) subTask.isCompleted = isCompleted;
+  }
+
+  await subTask.save();
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, subTask, "Subtask updated successfully"));
 });
 
 const deleteSubTask = asyncHandler(async (req, res) => {
