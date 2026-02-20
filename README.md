@@ -124,15 +124,13 @@ cd project-camp-backend
 npm install
 ```
 ### 3️⃣ Environment Variables
-Create a .env file in the root directory:
+Copy the example environment file:
+
 ```bash
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-ACCESS_TOKEN_SECRET=your_secret
-REFRESH_TOKEN_SECRET=your_secret
-MAILTRAP_USER=your_user
-MAILTRAP_PASS=your_pass
+cp .env.example .env
 ```
+Update the values in `.env` as needed
+
 ### 4️⃣ Run Development Server
 ```bash
 npm run dev
@@ -142,17 +140,10 @@ Detailed Product Requirements Document:
 👉 docs/PRD.md
 
 ## 🎯 Key Engineering Concepts Demonstrated
-
-- RESTful API design
-
-- JWT token lifecycle management
-
-- Role-based access control
-
-- MongoDB schema design
-
-- Aggregation pipelines
-
-- Cascade deletion
-
-- Middleware-based authorization
+- RESTful API design  
+- JWT-based authentication & token lifecycle management  
+- Role-Based Access Control (RBAC)  
+- MongoDB schema design & relational validation  
+- Aggregation pipelines for nested data retrieval  
+- Cascade deletion for data consistency  
+- Middleware-driven authorization & security enforcement
