@@ -269,7 +269,28 @@ const updateSubTask = asyncHandler(async (req, res) => {
 });
 
 const deleteSubTask = asyncHandler(async (req, res) => {
-  // Test
+  const { projectId, subTaskId } = req.params;
+
+  const subTask = await SubTask.findById(subTaskId);
+
+  if (!subTask) {
+    throw new ApiError(404, "Subtask not found");
+  }
+
+  const task = await Task.findOne({
+    _id: subTask.task,
+    project: projectId,
+  });
+
+  if (!task) {
+    throw new ApiError(404, "Subtask does not belong to this project");
+  }
+
+  await SubTask.findByIdAndDelete(subTaskId);
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, {}, "Subtask deleted successfully"));
 });
 
 export {
