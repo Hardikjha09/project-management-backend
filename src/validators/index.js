@@ -134,6 +134,22 @@ const updateSubTaskValidator = () => {
       .withMessage("isCompleted must be true or false"),
   ];
 };
+
+const createNoteValidator = () => {
+  return [
+    body("content").trim().notEmpty().withMessage("Note content is required"),
+  ];
+};
+
+const updateNoteValidator = () => {
+  return [
+    body("content")
+      .trim()
+      .optional()
+      .notEmpty()
+      .withMessage("Note content can not be empty"),
+  ];
+};
 export {
   userRegisterValidator,
   userLoginValidator,
@@ -146,4 +162,6 @@ export {
   updateTaskValidator,
   createSubTaskValidator,
   updateSubTaskValidator,
+  createNoteValidator,
+  updateNoteValidator,
 };
